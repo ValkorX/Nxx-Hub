@@ -258,9 +258,8 @@ end
 
 function NAmanage.WalkFlingBurst(root, speed)
     if not root then return end
-    local vel = root.AssemblyLinearVelocity or root.Velocity
+    local vel = root.AssemblyLinearVelocity
     root.AssemblyLinearVelocity = Vector3.new(vel.X * 0.1, math.clamp(vel.Y, -speed, speed), vel.Z * 0.1)
-    root.Velocity = Vector3.new(speed, speed, speed)
 end
 
 function NAmanage.UG_clientCFrame(part)
@@ -318,11 +317,14 @@ function NAmanage.wsRem(callback)
 end
 
 function NAmanage.GetDataPingMs()
-    local stats = game:GetService("Stats")
-    if stats and stats.Network then
-        return stats.Network.ServerStatsItem["Data Ping"]:GetValue()
-    end
-    return 0
+    local ok, ping = pcall(function()
+        return Players.LocalPlayer:GetNetworkPing() * 1000
+    end)
+    if ok and ping then return math.floor(ping) end
+    local ok2, val = pcall(function()
+        return game:GetService("Stats").Network.ServerStatsItem["Data Ping"]:GetValue()
+    end)
+    return ok2 and math.floor(val) or 0
 end
 
 function NAmanage.getHeartbeatFPS()
@@ -333,7 +335,7 @@ local _fpsValue = 0
 do
     local _frameCount = 0
     local _lastUpdate = tick()
-    RunService.RenderStepped:Connect(function()
+    RunService.PreRender:Connect(function()
         _frameCount = _frameCount + 1
         local now = tick()
         if now - _lastUpdate >= 1 then
@@ -1118,7 +1120,6 @@ Modules.WalkFling = {
                 math.clamp(vel.Y, -speed, speed),
                 vel.Z * 0.1
             )
-            hrp.Velocity = Vector3.new(speed, speed, speed)
         end))
 
         notify("WalkFling activado", "success")
@@ -2363,13 +2364,41 @@ Modules.BTools = {
     Give = function()
         local bp = LocalPlayer:FindFirstChildOfClass("Backpack")
         if not bp then notify("Backpack no encontrada", "error") return end
-        for i = 1, 4 do
-            local t = Instance.new("HopperBin")
-            t.BinType = i
-            t.Name = "BTools_" .. i
+        local char = LocalPlayer.Character
+        local mouse = LocalPlayer:GetMouse()
+
+        local function makeTool(name, texId)
+            local t = Instance.new("Tool")
+            t.Name = name
+            t.RequiresHandle = false
+            t.CanBeDropped = false
+            t.TextureId = texId
             t.Parent = bp
+            return t
         end
-        notify("BTools dados (4 herramientas)", "success")
+
+        local delTool = makeTool("BT-Delete", "rbxassetid://3012053938")
+        delTool.Activated:Connect(function()
+            local target = mouse.Target
+            if target and char and not target:IsDescendantOf(char) then
+                pcall(function() target:Destroy() end)
+            end
+        end)
+
+        local cpyTool = makeTool("BT-Copy", "rbxassetid://3012053910")
+        cpyTool.Activated:Connect(function()
+            local target = mouse.Target
+            if target and char and not target:IsDescendantOf(char) then
+                pcall(function()
+                    local clone = target:Clone()
+                    clone.CFrame = target.CFrame * CFrame.new(0, 5, 0)
+                    clone.Anchored = true
+                    clone.Parent = workspace
+                end)
+            end
+        end)
+
+        notify("BTools dados (Delete + Copy)", "success")
     end
 }
 
@@ -2512,7 +2541,14 @@ Modules.VoidNPCs = {
             if hum:IsA("Humanoid") then
                 local model = hum.Parent
                 if not playerChars[model] then
-                    pcall(function() hum.HipHeight = math.huge end)
+                    pcall(function()
+                        local hrp = model:FindFirstChild("HumanoidRootPart")
+                            or model:FindFirstChildWhichIsA("BasePart")
+                        if hrp then
+                            hrp.CFrame = CFrame.new(hrp.Position.X, -10000, hrp.Position.Z)
+                        end
+                        hum.HipHeight = 1e9
+                    end)
                     count = count + 1
                 end
             end
