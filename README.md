@@ -9,9 +9,9 @@
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-3.0.0-5865F2?style=for-the-badge&labelColor=23272A)](https://github.com/Vokthos/NXx-Hub)
+[![Version](https://img.shields.io/badge/version-3.0.0-5865F2?style=for-the-badge&labelColor=23272A)](https://github.com/ValkorX/Nxx-Hub)
 &nbsp;
-[![Status](https://img.shields.io/badge/status-active-43B581?style=for-the-badge&labelColor=23272A)](https://github.com/Vokthos/NXx-Hub)
+[![Status](https://img.shields.io/badge/status-active-43B581?style=for-the-badge&labelColor=23272A)](https://github.com/ValkorX/Nxx-Hub)
 &nbsp;
 [![Lines](https://img.shields.io/badge/~4900_lines-Luau-8A63D2?style=for-the-badge&labelColor=23272A)](source/NXx-Hub.lua)
 &nbsp;
@@ -26,7 +26,7 @@
 Paste into your executor's script console:
 
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/ValkorX/Nxx-Hub/refs/heads/main/Vokthos-Hub.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/ValkorX/Nxx-Hub/refs/heads/main/ValkorX-Hub.lua"))()
 ```
 
 > **Toggle UI:** `Insert` key &nbsp;|&nbsp; Works on PC and Mobile (on-screen button)
@@ -202,7 +202,7 @@ Each module exposes a consistent interface (`Toggle`, `Set`, `Execute`, or `Run`
 
 | | |
 |---|---|
-| **Author** | [Vokthos](https://github.com/Vokthos) |
+| **Author** | [ValkorX](https://github.com/ValkorX) |
 | **UI Framework** | [Rayfield](https://github.com/SiriusSoftwareLtd/Rayfield) by Sirius Software |
 | **Inspiration** | [Infinite Yield](https://github.com/EdgeIY/infiniteyield) · [Nameless Admin](https://github.com/ltseverydayyou/Nameless-Admin) |
 | **Tool spy scripts** | SimpleSpy · Cobalt · Server Spy · Turtle Spy |

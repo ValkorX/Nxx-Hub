@@ -4826,7 +4826,7 @@ createSection("CREDITOS")
 pcall(function()
     _currentTab:CreateParagraph({
         Title = "NXx Hub v3.0",
-        Content = "Desarrollado por Vokthos\ngithub.com/Vokthos/NXx-Hub\n\nUltima actualizacion: 2026-06-17\n\nFramework UI: Rayfield (sirius-menu)\nInspiracion: Infinite Yield, Nameless Admin\n\nUso bajo tu propia responsabilidad.",
+        Content = "Desarrollado por ValkorX\ngithub.com/ValkorX/Nxx-Hub\n\nUltima actualizacion: 2026-06-17\n\nFramework UI: Rayfield (sirius-menu)\nInspiracion: Infinite Yield, Nameless Admin\n\nUso bajo tu propia responsabilidad.",
     })
 end)
 
